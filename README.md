@@ -32,6 +32,36 @@ npm run dev
 
 Open the local URL printed in the terminal, drop an image or select a video, tweak settings, and export.
 
+## Command-line usage
+
+Dither an image from the terminal using the same algorithm implementations as the web app:
+
+```bash
+node --import tsx scripts/dither-cli.ts <input> [options]
+```
+
+Options:
+
+| Flag | Description |
+| --- | --- |
+| `-o, --output <path>` | Output file path (default: `<input>-dithered.png`) |
+| `-a, --algo <id\|slug>` | Algorithm id or slug, e.g. `1` or `floyd-steinberg` (default: `1`) |
+| `-t, --threshold <0-255>` | Threshold (default: `128`) |
+| `-p, --palette <id>` | Palette id, e.g. `gb`, `pico8`, `db16` (see `--list-palettes`) |
+| `--invert` | Invert output |
+| `--serpentine` | Use serpentine (boustrophedon) scanning where supported |
+| `-r, --resolution <px>` | Max working dimension before nearest-neighbor upscale back to original size |
+| `--list` | List available algorithms and exit |
+| `--list-palettes` | List available palettes and exit |
+
+Example:
+
+```bash
+node --import tsx scripts/dither-cli.ts photo.jpg -o photo-dithered.png -a floyd-steinberg -t 120 --serpentine -p gb
+```
+
+Supports PNG/JPEG/WEBP output based on the output file extension. ASCII Mosaic isn't available in the CLI (it relies on a browser-only canvas measurement path).
+
 ## How to use
 
 1. Load media
