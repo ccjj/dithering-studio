@@ -32,6 +32,16 @@ npm run dev
 
 Open the local URL printed in the terminal, drop an image or select a video, tweak settings, and export.
 
+## Command-line usage
+
+Dither an image from the terminal using the same algorithm implementations as the web app:
+
+```bash
+node --import tsx scripts/dither-cli.ts photo.jpg -o photo-dithered.png -a floyd-steinberg -t 120 --serpentine -p gb
+```
+
+Full option reference, every algorithm/palette id, and more examples: [scripts/README.md](./scripts/README.md).
+
 ## How to use
 
 1. Load media
